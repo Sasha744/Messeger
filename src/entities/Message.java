@@ -18,14 +18,14 @@ public class Message {
         this.senderId = senderId;
         this.receiverId = receiverId;
         this.content = content;
-        this.timestamp = LocalDateTime.now(); // Текущее время системы
+        this.timestamp = LocalDateTime.now();
         this.status = MessageStatus.SENT;
         this.deletedForSender = false;
         this.deletedForEveryone = false;
         this.isEdited = false;
     }
 
-    // Геттеры и сеттеры
+
     public String getMessageId() { return messageId; }
     public void setMessageId(String messageId) { this.messageId = messageId; }
 

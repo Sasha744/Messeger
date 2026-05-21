@@ -1,10 +1,10 @@
 package services;
 
-// Импортируем репозитории из пакета storage
+
 import storage.MessageRepository;
 import storage.UserRepository;
 
-// Импортируем сущность и её статус из пакета entities
+
 import entities.Message;
 import entities.MessageStatus;
 
@@ -16,7 +16,7 @@ public class AsyncDeliveryWorker implements Runnable {
     public void run() {
         while (true) {
             try {
-                // Извлекаем все недоставленные сообщения
+
                 var pendingMessages = messageRepo.findByStatus(MessageStatus.SENT.name());
                 for (Message msg : pendingMessages) {
                     if (userRepo.isUserOnline(msg.getReceiverId())) {
@@ -25,12 +25,12 @@ public class AsyncDeliveryWorker implements Runnable {
                         System.out.println("\n[Асинхронный воркер] Сообщение " + msg.getMessageId() + " доставлено.");
                     }
                 }
-                Thread.sleep(5000); // Проверка каждые 5 секунд
+                Thread.sleep(5000);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 break;
             } catch (Exception e) {
-                // Логирование ошибки
+
             }
         }
     }

@@ -8,7 +8,7 @@ public class User {
     public User(String userId, String username) {
         this.userId = userId;
         this.username = username;
-        this.isOnline = false; // По умолчанию пользователь офлайн
+        this.isOnline = false;
     }
 
     // Геттеры и сеттеры
